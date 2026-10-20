@@ -1,0 +1,19 @@
+image,size,variant,seconds
+w3_slide008,192,model1 / window,0.45
+w3_slide008,192,model2 / window,0.22
+w3_slide008,192,model1 / kdtree,0.65
+w3_slide008,256,model1 / window,0.86
+w3_slide008,256,model2 / window,0.47
+w3_slide008,256,model1 / kdtree,2.2
+w3_slide008,320,model1 / window,1.32
+w3_slide008,320,model2 / window,0.85
+w3_slide008,320,model1 / kdtree,4.9
+w3_slide009,192,model1 / window,0.47
+w3_slide009,192,model2 / window,0.23
+w3_slide009,192,model1 / kdtree,0.5
+w3_slide009,256,model1 / window,0.93
+w3_slide009,256,model2 / window,0.55
+w3_slide009,256,model1 / kdtree,1.36
+w3_slide009,320,model1 / window,1.35
+w3_slide009,320,model2 / window,0.87
+w3_slide009,320,model1 / kdtree,3.28
