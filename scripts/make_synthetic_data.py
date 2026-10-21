@@ -1,4 +1,4 @@
-"""Generate synthetic 'structure + texture' test pairs.
+"""Generate synthetic structure + texture evaluation pairs.
 
 Texture smoothing has no ground truth for real photographs, so we also build
 images whose structure is known exactly::
@@ -15,7 +15,7 @@ Three cases are produced (default 256x256, RGB):
 
 Usage::
 
-    .venv\\Scripts\\python.exe scripts\\make_test_data.py
+    .venv\\Scripts\\python.exe scripts\\make_synthetic_data.py
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from configs.params import SYNTHETIC_DIR  # noqa: E402
-from core.image_io import save_image  # noqa: E402
+from smoothing.config import SYNTHETIC_DIR  # noqa: E402
+from smoothing.image_io import save_image  # noqa: E402
 
 
 # --------------------------------------------------------------------------- #

@@ -1,7 +1,7 @@
 """Turn the raw sweeps of ``tune_params.py`` into preset choices.
 
 Reads  results/tuning/trials_<algo>.csv
-Writes results/tuning/summary.csv, results/tuning/tuning_<algo>.png
+Writes results/tuning/summary.csv
 
 Selection rule (iso-removal)
 ----------------------------
@@ -23,11 +23,10 @@ import csv
 import sys
 from pathlib import Path
 
-import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from configs.params import RESULTS_DIR  # noqa: E402
+from smoothing.config import RESULTS_DIR  # noqa: E402
 
 TUNING_DIR = RESULTS_DIR / "tuning"
 LEVELS = ("light", "medium", "strong")
@@ -42,16 +41,6 @@ def read_rows(path: Path) -> list[dict]:
     return rows
 
 
-def pareto(rows: list[dict]) -> list[dict]:
-    """Configurations that are not dominated (more removal AND better structure)."""
-    frontier, best = [], -1.0
-    for r in sorted(rows, key=lambda d: d["texture_removed"]):
-        if r["structure_preserved"] > best:
-            best = r["structure_preserved"]
-            frontier.append(r)
-    return frontier
-
-
 def pick(rows: list[dict], target: float, tolerance: float) -> dict | None:
     """Closest config to the target removal; structure only breaks near-ties.
 
@@ -64,46 +53,6 @@ def pick(rows: list[dict], target: float, tolerance: float) -> dict | None:
     best_diff = min(abs(r["texture_removed"] - target) for r in pool)
     close = [r for r in pool if abs(r["texture_removed"] - target) <= best_diff + 0.01]
     return max(close, key=lambda r: r["structure_preserved"])
-
-
-def plot(algo: str, rows: list[dict], picks: dict[str, dict], path: Path) -> None:
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    tex = np.array([r["texture_removed"] for r in rows])
-    struct = np.array([r["structure_preserved"] for r in rows])
-    secs = np.array([r["seconds"] for r in rows])
-    front = pareto(rows)
-
-    fig, ax = plt.subplots(figsize=(6.4, 4.6))
-    sc = ax.scatter(tex, struct, c=secs, cmap="viridis", s=42,
-                    edgecolor="white", linewidth=0.5, zorder=2)
-    ax.plot([r["texture_removed"] for r in front],
-            [r["structure_preserved"] for r in front],
-            "--", color="#888888", lw=1.0, zorder=1, label="Pareto frontier")
-
-    colors = {"light": "#3b82f6", "medium": "#f59e0b", "strong": "#ef4444"}
-    for level, r in picks.items():
-        if not r:
-            continue
-        ax.scatter([r["texture_removed"]], [r["structure_preserved"]], s=150,
-                   facecolor="white", edgecolor=colors[level], linewidth=2.2,
-                   zorder=4, label=f"{level}: {r['params']}")
-        ax.annotate(level, (r["texture_removed"], r["structure_preserved"]),
-                    xytext=(0, -14), textcoords="offset points",
-                    ha="center", fontsize=8, color=colors[level], weight="bold")
-
-    ax.set_xlabel("texture removed  (higher = more texture gone)")
-    ax.set_ylabel("structure preserved  (higher = outline kept)")
-    ax.set_title(f"{algo.upper()} parameter sweep ({len(rows)} configurations)")
-    ax.grid(alpha=0.3)
-    ax.legend(fontsize=6.2, loc="lower left", framealpha=0.9)
-    fig.colorbar(sc, label="runtime (s)")
-    fig.tight_layout()
-    fig.savefig(path, dpi=170)
-    plt.close(fig)
 
 
 def main() -> None:
@@ -134,8 +83,6 @@ def main() -> None:
                                 texture_removed=r["texture_removed"],
                                 structure_preserved=r["structure_preserved"],
                                 seconds=r["seconds"]))
-        plot(algo, rows, picks, args.out / f"tuning_{algo}.png")
-        print(f"  -> {args.out / f'tuning_{algo}.png'}")
 
     if summary:
         out = args.out / "summary.csv"

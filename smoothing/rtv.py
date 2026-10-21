@@ -31,8 +31,8 @@ from __future__ import annotations
 import numpy as np
 import scipy.sparse as sp
 
-from core.filtering import forward_diff_x, forward_diff_y, gaussian_blur
-from core.optim import make_solver, weighted_laplacian_2d
+from smoothing.filtering import forward_diff_x, forward_diff_y, gaussian_blur
+from smoothing.optim import make_solver, weighted_laplacian_2d
 
 
 def relative_total_variation(

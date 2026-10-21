@@ -1,6 +1,6 @@
 """Batch evaluation: every algorithm x every image x every preset.
 
-Writes two CSV files that feed both the report table and the figures::
+Writes evaluation CSV files::
 
     results/comparison/metrics.csv     quality / runtime per (image, algo, preset)
     results/comparison/timings.csv     runtime vs image size for the three methods
@@ -20,17 +20,14 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from algorithms import PRESET_NAMES, get_algorithm  # noqa: E402
-from configs.params import COMPARE_ORDER, COMPARISON_DIR  # noqa: E402
-from configs.params import OUTPUT_DIR, REFERENCE_PRESET  # noqa: E402
-from core.image_io import (  # noqa: E402
-    list_images, load_image, resize_max_side, resize_to_longest_side, save_image,
+from smoothing import PRESET_NAMES, get_algorithm  # noqa: E402
+from smoothing.config import COMPARE_ORDER, COMPARISON_DIR  # noqa: E402
+from smoothing.image_io import (  # noqa: E402
+    list_images, load_image, resize_max_side, resize_to_longest_side,
 )
-from core.metrics import (  # noqa: E402
+from smoothing.metrics import (  # noqa: E402
     edge_preservation, psnr, residual_energy, ssim, structure_preservation, texture_removal,
 )
 
@@ -82,11 +79,6 @@ def write_metrics(folder: Path, out_dir: Path, max_size: int, presets, algorithm
                 quality = "" if gt is None else f"psnr={rows[-1]['psnr']:6.2f}"
                 print(f"{path.stem:>10s} {key:>9s} {preset:>6s} {secs:6.2f}s {quality}")
 
-                # keep the images of the reference preset so that the figures
-                # can be rebuilt later without re-running anything
-                if preset == REFERENCE_PRESET and out is not None:
-                    save_image(OUTPUT_DIR / f"{path.stem}_{key}.png", out)
-
     out_path = out_dir / (f"metrics_{tag}.csv" if tag else "metrics.csv")
     out_dir.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", newline="", encoding="utf-8") as fh:
@@ -112,7 +104,7 @@ def write_timings(folder: Path, out_dir: Path, sizes, references) -> Path:
             for key in references:
                 algo = get_algorithm(key)
                 params = algo.resolve("medium")
-                # one warm-up-free measurement is enough for a report figure
+                # a single timed run is sufficient for the runtime table
                 t0 = time.perf_counter()
                 algo.run(img, **params)
                 rows.append(dict(image=path.stem, size=size, algorithm=key,

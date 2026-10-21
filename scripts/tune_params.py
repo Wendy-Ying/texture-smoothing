@@ -11,7 +11,7 @@ more.  So for every trial we record
 
 and later pick, for a fixed amount of texture removed, the configuration that
 keeps the structure best.  Those winners become the light / medium / strong
-presets in ``algorithms/registry.py``.
+presets in ``smoothing/registry.py``.
 
 Usage
 -----
@@ -33,12 +33,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from algorithms.region_covariance import region_covariance_filter  # noqa: E402
-from algorithms.rolling_guidance import rolling_guidance_filter  # noqa: E402
-from algorithms.rtv import relative_total_variation  # noqa: E402
-from configs.params import REFERENCE_DIR, RESULTS_DIR, SYNTHETIC_DIR  # noqa: E402
-from core.image_io import list_images, load_image, resize_max_side  # noqa: E402
-from core.metrics import (  # noqa: E402
+from smoothing.region_covariance import region_covariance_filter  # noqa: E402
+from smoothing.rolling_guidance import rolling_guidance_filter  # noqa: E402
+from smoothing.rtv import relative_total_variation  # noqa: E402
+from smoothing.config import REFERENCE_DIR, RESULTS_DIR, SYNTHETIC_DIR  # noqa: E402
+from smoothing.image_io import list_images, load_image, resize_max_side  # noqa: E402
+from smoothing.metrics import (  # noqa: E402
     psnr, ssim, structure_preservation, texture_removal,
 )
 
@@ -110,39 +110,6 @@ def write_csv(rows: list[dict], path: Path) -> None:
         writer.writerows(rows)
 
 
-def plot(algo: str, rows: list[dict], path: Path) -> None:
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    tex = np.array([r["texture_removed"] for r in rows])
-    struct = np.array([r["structure_preserved"] for r in rows])
-    secs = np.array([r["seconds"] for r in rows])
-
-    fig, ax = plt.subplots(figsize=(6.2, 4.4))
-    sc = ax.scatter(tex, struct, c=secs, cmap="viridis", s=55,
-                    edgecolor="white", linewidth=0.6)
-    ax.set_xlabel("texture removed  (higher = more texture gone)")
-    ax.set_ylabel("structure preserved  (higher = outline kept)")
-    ax.set_title(f"{algo.upper()} - parameter sweep "
-                 f"({len(rows)} configurations, mean over images)")
-    ax.grid(alpha=0.3)
-    fig.colorbar(sc, label="runtime (s)")
-    # mark the Pareto frontier (more removal, better structure)
-    order = np.argsort(tex)
-    best = -1.0
-    for idx in order:
-        if struct[idx] > best:
-            best = struct[idx]
-            ax.annotate(f"{rows[idx]['params']}", (tex[idx], struct[idx]),
-                        fontsize=5.5, xytext=(3, 4), textcoords="offset points",
-                        color="#333333")
-    fig.tight_layout()
-    fig.savefig(path, dpi=170)
-    plt.close(fig)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="hyper-parameter sweep")
     parser.add_argument("--algo", default="all", choices=["all", "rtv", "rgf", "rc"])
@@ -161,7 +128,6 @@ def main() -> None:
         args.out.mkdir(parents=True, exist_ok=True)
         csv_path = args.out / f"trials_{algo}.csv"
         write_csv(rows, csv_path)
-        plot(algo, rows, args.out / f"tune_{algo}.png")
         print(f"  -> {csv_path}\n")
 
 

@@ -27,7 +27,6 @@ Two similarity models are implemented, exactly as in the slides:
       The slides write the pooled covariance ``C_p - C_q``; the metric is
       evaluated with ``C_p`` (pre-whitened once per pixel), which keeps the
       loop vectorised - this is the practical form used here and is noted as
-      an implementation choice in the report.
 
 The neighbourhood ``N(p, r)`` is either
 
@@ -46,7 +45,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from core.filtering import central_diff_x, central_diff_y, box_blur, pad_image
+from smoothing.filtering import central_diff_x, central_diff_y, box_blur, pad_image
 
 FEATURE_NAMES = ("I", "Ix", "Iy", "Ixx", "Iyy", "x", "y")
 N_FEATURES = len(FEATURE_NAMES)

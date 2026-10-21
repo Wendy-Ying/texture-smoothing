@@ -17,8 +17,8 @@ from __future__ import annotations
 import numpy as np
 from scipy import ndimage
 
-from core.filtering import central_diff_x, central_diff_y, gaussian_blur
-from core.image_io import to_gray
+from smoothing.filtering import central_diff_x, central_diff_y, gaussian_blur
+from smoothing.image_io import to_gray
 
 
 def mse(a: np.ndarray, b: np.ndarray) -> float:

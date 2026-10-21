@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from core.image_io import as_color, to_uint8
+from smoothing.image_io import as_color, to_uint8
 
 
 def to_pil(img: np.ndarray) -> Image.Image:

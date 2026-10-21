@@ -23,17 +23,16 @@ import time
 import gradio as gr
 import numpy as np
 
-from algorithms import ALGORITHMS, PRESET_NAMES, get_algorithm
-from configs.params import ROOT  # noqa: E402
-from configs.params import (  # noqa: E402
+from smoothing import ALGORITHMS, PRESET_NAMES, get_algorithm
+from smoothing.config import (  # noqa: E402
     COMPARE_MAX_SIZE, COMPARE_ORDER, COMPARE_PRESET, DEFAULT_PRESET,
     REFERENCE_DIR, SYNTHETIC_DIR, UI_MAX_SIZE,
 )
-from core.image_io import ensure_float01, resize_max_side
-from core.metrics import (
+from smoothing.image_io import ensure_float01, resize_max_side
+from smoothing.metrics import (
     edge_preservation, residual_energy, structure_preservation, texture_removal,
 )
-from core.visualize import contact_sheet, detail_layer
+from smoothing.visualize import contact_sheet, detail_layer
 
 #: flattened (algorithm, parameter) order used by the Gradio event signature
 PARAM_ORDER = [(k, p.key) for k, algo in ALGORITHMS.items() for p in algo.params]
@@ -229,15 +228,8 @@ def gradio_major() -> int:
         return 5
 
 
-def ui_css(force_light: bool = False) -> str:
-    """Page CSS.
-
-    * drops the Gradio footer / API / settings chrome - screenshots of this UI go
-      into the report and the slides;
-    * with ``force_light`` the light palette is pinned even when the browser asks
-      for dark mode (see ``scripts/make_light_override.py``), so the screenshots
-      stay readable on paper.
-    """
+def ui_css() -> str:
+    """Page CSS: hide Gradio chrome and tighten the demo layout."""
     css = """
     /* keep the Gradio footer / API / settings chrome out of the way */
     footer { display: none !important; }
@@ -291,12 +283,6 @@ def ui_css(force_light: bool = False) -> str:
     .metric-line { font-size: 0.85rem !important; line-height: 1.4 !important; }
     .metric-line p { margin: 0 !important; }
     """
-    if force_light:
-        override = ROOT / "assets" / "force_light.css"
-        if override.exists():
-            css += "\n" + override.read_text(encoding="utf-8")
-        else:
-            print(f"[warn] {override} not found - run scripts/make_light_override.py")
     return css
 
 
@@ -307,7 +293,7 @@ def build_ui(default_max_size: int = UI_MAX_SIZE) -> gr.Blocks:
     blocks_kwargs = {"title": "ROAS 5800 - Texture Smoothing"}
     if gradio_major() < 6:
         blocks_kwargs["theme"] = gr.themes.Soft()
-        blocks_kwargs["css"] = ui_css(force_light=False)
+        blocks_kwargs["css"] = ui_css()
 
     with gr.Blocks(**blocks_kwargs) as demo:
         gr.Markdown(
@@ -391,7 +377,7 @@ def build_ui(default_max_size: int = UI_MAX_SIZE) -> gr.Blocks:
 
         with gr.Tab("Compare"):
             # one-click comparison: no parameter controls, every method runs
-            # with its tuned preset (see configs.params.COMPARE_PRESET)
+            # with its tuned preset (see smoothing.config.COMPARE_PRESET)
             with gr.Row(equal_height=False):
                 with gr.Column(scale=2, min_width=240):
                     cmp_in = gr.Image(label="input", type="numpy", height=240,
@@ -421,9 +407,6 @@ def main() -> None:
     parser.add_argument("--share", action="store_true", help="public Gradio link")
     parser.add_argument("--max-size", type=int, default=UI_MAX_SIZE,
                         help="default 'max side' of the interactive UI")
-    parser.add_argument("--force-light", action="store_true",
-                        help="keep the light palette even in a dark-mode browser "
-                             "(used for the report screenshots)")
     args = parser.parse_args()
 
     demo = build_ui(default_max_size=args.max_size)
@@ -431,7 +414,7 @@ def main() -> None:
                          js=EN_TOOLTIPS_JS)
     if gradio_major() >= 6:
         launch_kwargs["theme"] = gr.themes.Soft()
-        launch_kwargs["css"] = ui_css(force_light=args.force_light)
+        launch_kwargs["css"] = ui_css()
     demo.queue().launch(**launch_kwargs)
 
 

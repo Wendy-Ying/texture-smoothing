@@ -17,11 +17,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from algorithms import ALGORITHMS, PRESET_NAMES, get_algorithm  # noqa: E402
-from configs.params import SINGLE_DIR  # noqa: E402
-from core.image_io import load_image, resize_max_side, save_image  # noqa: E402
-from core.metrics import edge_preservation, residual_energy  # noqa: E402
-from core.visualize import contact_sheet, detail_layer  # noqa: E402
+from smoothing import ALGORITHMS, PRESET_NAMES, get_algorithm  # noqa: E402
+from smoothing.config import SINGLE_DIR  # noqa: E402
+from smoothing.image_io import load_image, resize_max_side, save_image  # noqa: E402
+from smoothing.metrics import edge_preservation, residual_energy  # noqa: E402
+from smoothing.visualize import contact_sheet, detail_layer  # noqa: E402
 
 
 def _cast(algo, key: str, raw: str):

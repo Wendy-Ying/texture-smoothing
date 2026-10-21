@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from core.filtering import gaussian_blur, joint_bilateral_filter
+from smoothing.filtering import gaussian_blur, joint_bilateral_filter
 
 
 def rolling_guidance_filter(

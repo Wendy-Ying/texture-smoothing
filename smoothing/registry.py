@@ -13,9 +13,9 @@ from typing import Callable
 
 import numpy as np
 
-from algorithms.region_covariance import region_covariance_filter
-from algorithms.rolling_guidance import rolling_guidance_filter
-from algorithms.rtv import relative_total_variation
+from smoothing.region_covariance import region_covariance_filter
+from smoothing.rolling_guidance import rolling_guidance_filter
+from smoothing.rtv import relative_total_variation
 
 
 @dataclass(frozen=True)
@@ -146,8 +146,6 @@ ALGORITHMS: dict[str, Algorithm] = {
     ),
 }
 
-#: Classical filters used as *reference points* in the report / figures.  They are
-#: not part of the three algorithms that the assignment asks for.
 PRESET_NAMES = ("light", "medium", "strong")
 
 

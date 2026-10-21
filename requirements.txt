@@ -1,14 +1,4 @@
-# ROAS 5800 - Assignment 1 (texture smoothing)
-#   python -m pip install -r requirements.txt
-#
-# The three algorithms themselves only need numpy + scipy + Pillow.
-# matplotlib is used by scripts/make_figures.py and gradio by app.py.
 numpy>=1.26
 scipy>=1.11
 Pillow>=10.0
-matplotlib>=3.8
 gradio>=5.0
-# only needed by scripts/extract_slide_images.py (rebuilds data/reference)
-pypdf>=4.0
-# only needed by scripts/make_report.py (builds the 2-page PDF)
-reportlab>=4.0
