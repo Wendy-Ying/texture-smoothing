@@ -12,7 +12,6 @@ Tabs
    no-reference quality measures.
 2. Compare          : run the three algorithms on the same image (tuned preset)
    and produce a side-by-side figure + table.
-3. About            : references and short descriptions of every method.
 """
 
 from __future__ import annotations
@@ -132,31 +131,6 @@ def run_compare(image):
     cols = 2 if len(items) == 4 else 3
     sheet = contact_sheet(items, cols=cols)
     return np.asarray(sheet), "\n".join(rows)
-
-
-# --------------------------------------------------------------------------- #
-# tab 3: about
-# --------------------------------------------------------------------------- #
-def about_md() -> str:
-    lines = ["## Methods", ""]
-    for algo in ALGORITHMS.values():
-        lines += [f"### {algo.name}", algo.description, "",
-                  f"*Reference*: {algo.reference}", ""]
-        lines += ["| parameter | default | range |", "|---|---|---|"]
-        for p in algo.params:
-            rng = ", ".join(p.choices) if p.is_choice else f"{p.minimum} - {p.maximum}"
-            lines.append(f"| `{p.key}` | {p.default} | {rng} |")
-        lines.append("")
-    lines += ["## Practical notes", "",
-              "* Texture smoothing has no ground-truth image for natural photos, so the two",
-              "  no-reference measures are reported: **texture removed** (high-pass energy) and",
-              "  **structure preserved** (large-scale edge preservation). They must be read",
-              "  together - a filter that changes nothing scores 0.0 / 1.0.",
-              "  On the synthetic pairs in `data/synthetic` a real PSNR/SSIM against the",
-              "  structure-only ground truth is computed by `scripts/run_benchmark.py`.",
-              "* Region Covariance and Relative Total Variation are the slow ones; the UI",
-              "  downscales the upload to keep the interaction responsive."]
-    return "\n".join(lines)
 
 
 # --------------------------------------------------------------------------- #
@@ -393,9 +367,6 @@ def build_ui(default_max_size: int = UI_MAX_SIZE) -> gr.Blocks:
             cmp_btn.click(run_compare,
                           inputs=[cmp_in],
                           outputs=[cmp_img, cmp_table])
-
-        with gr.Tab("About"):
-            gr.Markdown(about_md())
 
     return demo
 

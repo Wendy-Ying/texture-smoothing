@@ -57,7 +57,9 @@ GRIDS: dict[str, list[dict]] = {
     ],
     "rc": [
         dict(patch_size=k, search_radius=r, sigma=sg, stride=2, model="sigma_points")
-        for k, r, sg in itertools.product([7, 9, 11], [8, 12], [0.05, 0.15, 0.30])
+        for k, r, sg in itertools.product(
+            [7, 9, 11], [8, 12], [0.05, 0.07, 0.09, 0.11, 0.15, 0.30]
+        )
     ],
 }
 

@@ -90,7 +90,7 @@ ALGORITHMS: dict[str, Algorithm] = {
         presets={
             "light": dict(sigma_s=3.0, sigma_r=0.05, n_iter=4),
             "medium": dict(sigma_s=3.0, sigma_r=0.10, n_iter=4),
-            "strong": dict(sigma_s=4.0, sigma_r=0.20, n_iter=4),
+            "strong": dict(sigma_s=2.0, sigma_r=0.30, n_iter=4),
         },
     ),
     "rtv": Algorithm(
@@ -113,7 +113,7 @@ ALGORITHMS: dict[str, Algorithm] = {
         presets={
             "light": dict(lam=3e-4, sigma=3.0, n_iter=4),
             "medium": dict(lam=8e-4, sigma=2.0, n_iter=4),
-            "strong": dict(lam=2e-3, sigma=3.0, n_iter=4),
+            "strong": dict(lam=1e-3, sigma=4.0, n_iter=4),
         },
     ),
     "rc": Algorithm(
@@ -139,9 +139,9 @@ ALGORITHMS: dict[str, Algorithm] = {
                   help="sub-sample N(p, r): 1 = exact but ~4x slower than 2"),
         ),
         presets={
-            "light": dict(model="sigma_points", patch_size=9, search_radius=8, sigma=0.05, stride=2),
-            "medium": dict(model="sigma_points", patch_size=11, search_radius=8, sigma=0.05, stride=2),
-            "strong": dict(model="sigma_points", patch_size=7, search_radius=8, sigma=0.15, stride=2),
+            "light": dict(model="sigma_points", patch_size=7, search_radius=8, sigma=0.07, stride=2),
+            "medium": dict(model="sigma_points", patch_size=9, search_radius=12, sigma=0.07, stride=2),
+            "strong": dict(model="sigma_points", patch_size=9, search_radius=12, sigma=0.09, stride=2),
         },
     ),
 }

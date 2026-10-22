@@ -1,28 +1,28 @@
 image,size,algorithm,preset,seconds,psnr,ssim,removed,texture_removed,structure_preserved,edge_preserved,params
-dots,256x256,rgf,light,1.5168,25.691,0.9063,0.7847,0.8494,0.9695,0.0465,sigma_s=3.0 sigma_r=0.05 n_iter=4
-dots,256x256,rgf,medium,1.3946,26.132,0.9595,0.7946,0.8955,0.9456,0.024,sigma_s=3.0 sigma_r=0.1 n_iter=4
-dots,256x256,rgf,strong,2.5375,25.058,0.965,0.8005,0.9299,0.8819,0.0158,sigma_s=4.0 sigma_r=0.2 n_iter=4
-dots,256x256,rtv,light,1.3079,24.139,0.7537,0.7096,0.8098,0.8938,0.1618,lam=0.0003 sigma=3.0 n_iter=4
-dots,256x256,rtv,medium,1.2888,23.277,0.9508,0.7954,0.9109,0.7715,0.03,lam=0.0008 sigma=2.0 n_iter=4
-dots,256x256,rtv,strong,1.4314,19.682,0.9555,0.8258,0.9247,0.593,0.009,lam=0.002 sigma=3.0 n_iter=4
-dots,256x256,rc,light,1.4899,22.838,0.5424,0.6833,0.6964,0.9408,0.1866,model=sigma_points patch_size=9 search_radius=8 sigma=0.05 stride=2
-dots,256x256,rc,medium,1.2462,23.039,0.6555,0.7379,0.7611,0.9,0.1125,model=sigma_points patch_size=11 search_radius=8 sigma=0.05 stride=2
-dots,256x256,rc,strong,1.2658,22.81,0.7757,0.7911,0.8711,0.783,0.039,model=sigma_points patch_size=7 search_radius=8 sigma=0.15 stride=2
-mosaic,256x256,rgf,light,3.3649,19.47,0.4108,0.4459,0.456,0.9964,0.4368,sigma_s=3.0 sigma_r=0.05 n_iter=4
-mosaic,256x256,rgf,medium,2.5201,25.202,0.9016,0.56,0.763,0.9347,0.1503,sigma_s=3.0 sigma_r=0.1 n_iter=4
-mosaic,256x256,rgf,strong,4.1228,25.438,0.9728,0.6083,0.86,0.8521,0.0723,sigma_s=4.0 sigma_r=0.2 n_iter=4
-mosaic,256x256,rtv,light,1.3901,24.222,0.8396,0.5292,0.7414,0.8562,0.2262,lam=0.0003 sigma=3.0 n_iter=4
-mosaic,256x256,rtv,medium,1.4061,24.17,0.9513,0.5995,0.8281,0.7565,0.1043,lam=0.0008 sigma=2.0 n_iter=4
-mosaic,256x256,rtv,strong,1.2132,20.158,0.9549,0.6663,0.8446,0.5751,0.0631,lam=0.002 sigma=3.0 n_iter=4
-mosaic,256x256,rc,light,1.4472,23.43,0.8835,0.5736,0.801,0.8744,0.1253,model=sigma_points patch_size=9 search_radius=8 sigma=0.05 stride=2
-mosaic,256x256,rc,medium,1.281,23.277,0.9002,0.5966,0.8482,0.8191,0.0881,model=sigma_points patch_size=11 search_radius=8 sigma=0.05 stride=2
-mosaic,256x256,rc,strong,1.3748,22.925,0.9233,0.6119,0.9083,0.7002,0.0548,model=sigma_points patch_size=7 search_radius=8 sigma=0.15 stride=2
-noise,256x256,rgf,light,1.3928,12.486,0.093,0.5323,0.3312,1.0279,0.5808,sigma_s=3.0 sigma_r=0.05 n_iter=4
-noise,256x256,rgf,medium,2.4695,18.436,0.5584,0.8468,0.833,0.8734,0.0822,sigma_s=3.0 sigma_r=0.1 n_iter=4
-noise,256x256,rgf,strong,4.2667,20.293,0.8708,0.9067,0.9623,0.5144,0.0204,sigma_s=4.0 sigma_r=0.2 n_iter=4
-noise,256x256,rtv,light,1.5766,16.66,0.2773,0.6948,0.673,0.8309,0.28,lam=0.0003 sigma=3.0 n_iter=4
-noise,256x256,rtv,medium,1.2213,19.417,0.6363,0.8351,0.858,0.6056,0.1008,lam=0.0008 sigma=2.0 n_iter=4
-noise,256x256,rtv,strong,1.1273,18.679,0.9409,0.9293,0.9689,0.237,0.0069,lam=0.002 sigma=3.0 n_iter=4
-noise,256x256,rc,light,1.2611,13.808,0.1102,0.4917,0.4256,0.9078,0.4824,model=sigma_points patch_size=9 search_radius=8 sigma=0.05 stride=2
-noise,256x256,rc,medium,1.3389,16.262,0.2463,0.6889,0.6252,0.7978,0.2556,model=sigma_points patch_size=11 search_radius=8 sigma=0.05 stride=2
-noise,256x256,rc,strong,1.3995,18.927,0.5813,0.8658,0.8464,0.5561,0.0655,model=sigma_points patch_size=7 search_radius=8 sigma=0.15 stride=2
+dots,256x256,rgf,light,1.4946,25.691,0.9063,0.7847,0.8494,0.9695,0.0465,sigma_s=3.0 sigma_r=0.05 n_iter=4
+dots,256x256,rgf,medium,1.3635,26.132,0.9595,0.7946,0.8955,0.9456,0.024,sigma_s=3.0 sigma_r=0.1 n_iter=4
+dots,256x256,rgf,strong,0.5999,24.674,0.875,0.7831,0.9262,0.9174,0.0368,sigma_s=2.0 sigma_r=0.3 n_iter=4
+dots,256x256,rtv,light,1.2753,24.139,0.7537,0.7096,0.8098,0.8938,0.1618,lam=0.0003 sigma=3.0 n_iter=4
+dots,256x256,rtv,medium,1.236,23.277,0.9508,0.7954,0.9109,0.7715,0.03,lam=0.0008 sigma=2.0 n_iter=4
+dots,256x256,rtv,strong,1.2256,21.675,0.9596,0.8114,0.9232,0.6684,0.0137,lam=0.001 sigma=4.0 n_iter=4
+dots,256x256,rc,light,1.3885,22.999,0.5683,0.6979,0.7281,0.9345,0.1632,model=sigma_points patch_size=7 search_radius=8 sigma=0.07 stride=2
+dots,256x256,rc,medium,2.5541,22.914,0.7534,0.7639,0.8165,0.8774,0.0761,model=sigma_points patch_size=9 search_radius=12 sigma=0.07 stride=2
+dots,256x256,rc,strong,2.6322,22.676,0.8011,0.7856,0.8603,0.8225,0.0466,model=sigma_points patch_size=9 search_radius=12 sigma=0.09 stride=2
+mosaic,256x256,rgf,light,1.5266,19.47,0.4108,0.4459,0.456,0.9964,0.4368,sigma_s=3.0 sigma_r=0.05 n_iter=4
+mosaic,256x256,rgf,medium,1.4176,25.202,0.9016,0.56,0.763,0.9347,0.1503,sigma_s=3.0 sigma_r=0.1 n_iter=4
+mosaic,256x256,rgf,strong,0.6226,23.026,0.7246,0.502,0.764,0.9015,0.1927,sigma_s=2.0 sigma_r=0.3 n_iter=4
+mosaic,256x256,rtv,light,1.1625,24.222,0.8396,0.5292,0.7414,0.8562,0.2262,lam=0.0003 sigma=3.0 n_iter=4
+mosaic,256x256,rtv,medium,1.5181,24.17,0.9513,0.5995,0.8281,0.7565,0.1043,lam=0.0008 sigma=2.0 n_iter=4
+mosaic,256x256,rtv,strong,1.1917,22.113,0.9587,0.6389,0.8429,0.6422,0.0722,lam=0.001 sigma=4.0 n_iter=4
+mosaic,256x256,rc,light,1.2918,23.101,0.8133,0.5247,0.7612,0.8846,0.1886,model=sigma_points patch_size=7 search_radius=8 sigma=0.07 stride=2
+mosaic,256x256,rc,medium,2.5515,22.88,0.9217,0.6039,0.8765,0.7999,0.0686,model=sigma_points patch_size=9 search_radius=12 sigma=0.07 stride=2
+mosaic,256x256,rc,strong,2.5262,22.573,0.9267,0.6184,0.9055,0.7336,0.0478,model=sigma_points patch_size=9 search_radius=12 sigma=0.09 stride=2
+noise,256x256,rgf,light,1.5327,12.486,0.093,0.5323,0.3312,1.0279,0.5808,sigma_s=3.0 sigma_r=0.05 n_iter=4
+noise,256x256,rgf,medium,1.4228,18.436,0.5584,0.8468,0.833,0.8734,0.0822,sigma_s=3.0 sigma_r=0.1 n_iter=4
+noise,256x256,rgf,strong,0.728,18.755,0.5301,0.845,0.8793,0.771,0.0722,sigma_s=2.0 sigma_r=0.3 n_iter=4
+noise,256x256,rtv,light,1.1753,16.66,0.2773,0.6948,0.673,0.8309,0.28,lam=0.0003 sigma=3.0 n_iter=4
+noise,256x256,rtv,medium,1.2291,19.417,0.6363,0.8351,0.858,0.6056,0.1008,lam=0.0008 sigma=2.0 n_iter=4
+noise,256x256,rtv,strong,1.29,20.059,0.9247,0.9133,0.9579,0.3265,0.0172,lam=0.001 sigma=4.0 n_iter=4
+noise,256x256,rc,light,1.3307,13.924,0.1161,0.4905,0.43,0.907,0.4997,model=sigma_points patch_size=7 search_radius=8 sigma=0.07 stride=2
+noise,256x256,rc,medium,2.7406,17.315,0.3616,0.7594,0.711,0.725,0.1789,model=sigma_points patch_size=9 search_radius=12 sigma=0.07 stride=2
+noise,256x256,rc,strong,2.4032,18.454,0.5662,0.848,0.8133,0.5957,0.0848,model=sigma_points patch_size=9 search_radius=12 sigma=0.09 stride=2
