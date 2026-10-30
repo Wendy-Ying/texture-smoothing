@@ -25,7 +25,7 @@ import numpy as np
 from smoothing import ALGORITHMS, PRESET_NAMES, get_algorithm
 from smoothing.config import (  # noqa: E402
     COMPARE_MAX_SIZE, COMPARE_ORDER, COMPARE_PRESET, DEFAULT_PRESET,
-    REFERENCE_DIR, SYNTHETIC_DIR, UI_MAX_SIZE,
+    INPUT_DIR, UI_MAX_SIZE,
 )
 from smoothing.image_io import ensure_float01, resize_max_side
 from smoothing.metrics import (
@@ -74,15 +74,21 @@ def _measure(img_in: np.ndarray, img_out: np.ndarray) -> str:
     )
 
 
-def _example_images(limit: int = 4) -> list[str]:
-    """Bundled images offered as ``gr.Examples`` thumbnails (they ship with the code)."""
-    picks = [
-        REFERENCE_DIR / "w3_slide056.png",   # cross-stitch teddy (real photo)
-        REFERENCE_DIR / "w3_slide068.png",   # pixel-art santa
-        SYNTHETIC_DIR / "mosaic.png",        # synthetic, has a ground truth
-        SYNTHETIC_DIR / "noise.png",
-    ]
-    return [str(p) for p in picks[:limit] if p.exists()]
+def _example_images(limit: int | None = None) -> list[str]:
+    """Load example thumbnails automatically from ``data/inputs``.
+
+    Add or remove images in that folder and restart the app to refresh the
+    examples. Files are sorted by name to keep their order deterministic.
+    """
+    supported = {".png", ".jpg", ".jpeg", ".bmp", ".webp", ".tif", ".tiff"}
+    images = sorted(
+        (p for p in INPUT_DIR.iterdir()
+         if p.is_file() and p.suffix.lower() in supported),
+        key=lambda p: p.name.lower(),
+    ) if INPUT_DIR.exists() else []
+    if limit is not None:
+        images = images[:limit]
+    return [str(p) for p in images]
 
 
 # --------------------------------------------------------------------------- #

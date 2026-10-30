@@ -1,0 +1,6 @@
+# Ignore all slide-production files and intermediate outputs.
+*
+
+# Keep this ignore file and the final submission deck.
+!.gitignore
+!ROAS5800_Assignment1_Presentation_10slides_Final.pptx
