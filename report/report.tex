@@ -2,12 +2,13 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=1.6cm]{geometry}
+\usepackage[margin=1.5cm]{geometry}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{array}
+\usepackage{subcaption}
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -21,66 +22,152 @@
 \setlength{\parskip}{2.5pt}
 \pagestyle{empty}
 
-\newcommand{\studentname}{Student Name}
-\newcommand{\studentid}{Student ID}
+\newcommand{\studentname}{Name: Yiwen YING}
+\newcommand{\studentid}{Student Number: 50054441}
 
 \begin{document}
 
 \begin{center}
-{\LARGE\bfseries Texture Smoothing with Rolling Guidance, Relative Total Variation, and Region Covariance}\\[4pt]
-{\large ROAS 5800 - Physical-based Vision for Robot and Autonomous Driving}\\[3pt]
-{\normalsize Assignment 1 \quad | \quad \studentname \quad | \quad \studentid}
+{\LARGE\bfseries Texture Smoothing with Rolling Guidance Filter, Relative Total Variation, and Region Covariance Filter}\\[4pt]
+{\normalsize ROAS 5800 Assignment 1 \quad | \quad \studentname \quad | \quad \studentid}
 \end{center}
 
-\vspace{-2pt}
+\vspace{-10pt}
 \begin{quote}
 \small
-\textbf{Abstract.} We present an interactive texture-smoothing system that combines Rolling Guidance Filtering (RGF), Relative Total Variation (RTV), and Region Covariance (RC) filtering behind a Gradio interface. The system exposes algorithm-specific parameters, three tuned strength presets, and a one-click comparison mode. We evaluate the methods on synthetic structure-texture pairs with ground truth and on natural images without ground truth. RGF gives the best overall fidelity and structure preservation, RTV removes texture aggressively but is more sensitive to strong settings, and RC is robust but slower because of its non-local search.
+\textbf{Abstract.} This project present an interactive texture-smoothing system that combines Rolling Guidance Filtering (RGF), Relative Total Variation (RTV), and Region Covariance (RC) filtering behind a Gradio interface. The system exposes algorithm-specific parameters, three tuned strength presets, and a one-click comparison mode. It evaluates the methods on synthetic structure-texture pairs with ground truth and on natural images without ground truth. RGF gives the best overall fidelity and structure preservation, RTV removes texture aggressively but is more sensitive to strong settings, and RC is robust but slower because of its non-local search.
 \end{quote}
 
 \section{Introduction}
-Texture smoothing separates small-scale repetitive detail from large-scale structure. It is useful before edge-aware editing, segmentation, and autonomous-driving perception, where fabric, foliage, noise, or road markings can obscure object boundaries. A practical system must therefore let a user control the trade-off between texture removal and structure preservation instead of applying one fixed filter. This project implements three complementary low-level vision methods, compares their behavior under shared presets, and packages them in a single interactive interface.
+Texture smoothing separates small-scale repetitive detail from large-scale structure. It is useful before edge-aware editing, segmentation, and autonomous-driving perception, where fabric, foliage, noise, or road markings can obscure object boundaries. A practical user-specified system should balance the trade-off between texture removal and structure preservation instead of applying a fixed filter. This project implements three complementary low-level vision methods, compares their behavior under shared presets, and packages them in a single interactive interface.
+
 
 \section{Methods}
-\textbf{Rolling Guidance Filter.} RGF first suppresses structures below a spatial scale with a Gaussian filter and then repeatedly applies a joint bilateral filter using the previous output as guidance. Large structures recover across iterations while fine texture remains suppressed. Its main controls are the spatial scale $\sigma_s$, the range sensitivity $\sigma_r$, and the number of iterations.
 
-\textbf{Relative Total Variation.} RTV separates structure from texture through a global optimization. It compares windowed total variation with windowed inherent variation, so regions with a high ratio between the two are treated as texture. The regularization weight $\lambda$, window scale $\sigma$, and IRLS iteration count determine the smoothing strength and the scale of preserved edges.
+\noindent\textbf{Rolling Guidance Filter (RGF).} \textsuperscript{\cite{rgf}}
+RGF separates structures from fine textures through Gaussian
+smoothing and iterative edge recovery. First, Gaussian filtering
+removes details below a spatial scale, producing the initial
+guidance image $J^{(0)}=G_{\sigma_s}*I$. A joint bilateral filter
+then iteratively updates the output as
+$J^{(t+1)}(p)=\sum_q w_{pq}^{(t)}I(q)/\sum_q w_{pq}^{(t)}$,
+where $w_{pq}^{(t)}$ combines spatial proximity and intensity
+similarity measured from the previous guidance image.
+Since fine textures are removed from the guidance, they remain
+suppressed, while coherent large-scale edges progressively
+recover. The spatial scale $\sigma_s$, range sensitivity
+$\sigma_r$, and iteration count control texture suppression
+and structural recovery.
 
-\textbf{Region Covariance.} RC describes each patch with a covariance matrix over intensity, derivatives, and coordinates. Pixels with similar descriptors receive large non-local weights, allowing repeated textured regions to be averaged while distinct structures remain separated. Patch size, search radius, descriptor sensitivity, and stride control quality and runtime.
+\medskip
+\noindent\textbf{Relative Total Variation (RTV).} \textsuperscript{\cite{rtv}}
+RTV separates structure from texture through global optimization
+based on local gradient consistency. It minimizes the objective
+$\mathcal{E}(S)=\sum_p(S_p-I_p)^2+
+\lambda\sum_p(D_x/(L_x+\epsilon)+D_y/(L_y+\epsilon))$,
+where $S$ is the extracted structure image.
+The windowed total variation
+$D_x(p)=\sum_q g_{pq}|\partial_x S(q)|$
+measures gradient magnitude, while the inherent variation
+$L_x(p)=|\sum_q g_{pq}\partial_x S(q)|$
+measures directional consistency, with analogous definitions
+in the vertical direction. Oscillating texture gradients
+produce large relative variation because their signed
+contributions cancel, whereas coherent structural edges
+produce smaller ratios. The regularization weight $\lambda$,
+Gaussian window scale $\sigma$, and IRLS iteration count
+control smoothing strength and edge preservation.
+
+\medskip
+\noindent\textbf{Region Covariance (RC).} \textsuperscript{\cite{rc}}
+RC describes local patches using second-order statistics of
+intensity, derivatives, and spatial coordinates. Each patch
+is represented by a covariance matrix
+$C_p=\frac{1}{N-1}\sum_{i=1}^{N}
+(f_i-\mu_p)(f_i-\mu_p)^\top$,
+where $f_i$ is the pixel feature vector and $\mu_p$ is its
+patch mean. Covariance descriptors capture relationships
+between local features, allowing patches with similar
+statistical structures to be identified beyond pixel-level
+intensity differences. Non-local filtering then estimates
+the structure as
+$S(p)=\sum_{q\in\Omega(p)}w_{pq}I(q)/
+\sum_{q\in\Omega(p)}w_{pq}$,
+where $w_{pq}$ reflects covariance similarity.
+Similar regions receive larger weights, suppressing repeated
+textures while limiting smoothing across distinct structures.
+Patch size, search radius, descriptor sensitivity, and stride
+control filtering quality and computational cost.
+
 
 \section{Interactive System}
-The Gradio application provides a \emph{Single Algorithm} tab and a \emph{Compare} tab. The first exposes the selected algorithm's parameters and the light, medium, and strong presets; the second runs all three methods at the shared medium preset and returns a labeled contact sheet and metric table. Figure~\ref{fig:ui} shows the implemented interface.
 
-\begin{center}
-\includegraphics[width=0.68\linewidth]{figures/ui_overview.png}
-\captionof{figure}{The implemented Gradio interface. Users can switch between the single-algorithm and comparison views, upload an image, select a preset, and override algorithm-specific parameters.}
-\label{fig:ui}
-\end{center}
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/ui_overview_1.png}
+    \caption{Single Algorithm View}
+  \end{subfigure}
+  \hspace{1em}
+  \begin{subfigure}{0.3\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/ui_overview_2.png}
+    \caption{Compare View}
+  \end{subfigure}
+  \caption{The implemented Gradio interface.}
+  \label{fig:ui}
+\end{figure}
 
-\newpage
+The visual interface provides a \emph{Single Algorithm} tab and a \emph{Compare} tab. The first exposes the selected algorithm's parameters and the light, medium, and strong presets; the second runs all three methods at the shared medium preset and returns a labeled contact sheet and metric table. Figure~\ref{fig:ui} shows the implemented interface. Users can switch between the single-algorithm and comparison views, upload an image, select a preset, and override algorithm-specific parameters.
+
 \section{Experiments and Results}
-We evaluate on three synthetic structure-texture pairs with exact structure-only ground truth and seven natural reference images without ground truth. PSNR and SSIM measure fidelity to the synthetic ground truth. For natural images we report texture removal and structure preservation, which must be interpreted together. The qualitative comparison in Figure~\ref{fig:qualitative} uses the medium preset and a maximum side of 256 pixels.
+
+The algorithms are evaluated on three synthetic structure-texture
+pairs with structure-only ground truth and seven natural reference
+images without ground truth. PSNR (Peak Signal-to-Noise Ratio) and
+SSIM (Structural Similarity Index Measure) evaluate reconstruction
+fidelity on synthetic images, while texture removal and structure
+preservation assess performance on natural images and should be
+interpreted jointly. All comparisons use the medium preset, with
+a maximum image side of 256 pixels. Figure~\ref{fig:qualitative}
+shows representative qualitative results.
 
 \begin{center}
-\includegraphics[width=0.80\linewidth]{figures/qualitative_comparison.png}
-\captionof{figure}{Qualitative results on a synthetic mosaic and a real cross-stitch image. Columns show the input and the RGF, RTV, and RC outputs at the medium preset.}
+\includegraphics[width=0.60\linewidth]{figures/qualitative_comparison.png}
+\captionof{figure}{Qualitative comparison on synthetic and real images.}
 \label{fig:qualitative}
 \end{center}
 
+Table~\ref{tab:results} summarizes the quantitative results.
+PSNR and SSIM are averaged over the three synthetic pairs,
+while texture removal and structure preservation are averaged
+over the seven natural images. Runtime is averaged over the
+256-pixel sweep. Higher values indicate better performance
+for all metrics except runtime.
+
 \begin{center}
 \small
-\captionof{table}{Aggregated results at the medium preset. PSNR and SSIM use three synthetic pairs; texture/structure are averaged over seven reference images; runtime is averaged over the 256-pixel sweep. Higher is better except for runtime.}
+\captionof{table}{Quantitative comparison of RGF, RTV, and RC.}
 \label{tab:results}
 \input{generated/metrics_table.tex}
 \end{center}
 
-The quantitative results expose different operating points. RGF achieves the best synthetic PSNR (23.26 dB) and the strongest reference structure preservation (0.993). RTV obtains the best synthetic SSIM (0.846) and the highest reference texture removal (0.541), but its strong preset reduces structure preservation substantially. RC lies between them in removal and preservation, yet its non-local neighborhood search raises the mean 256-pixel runtime to 2.81 s, compared with 1.58 s for RGF and 1.27 s for RTV.
+RGF achieves the highest synthetic PSNR (23.26 dB) and
+reference structure preservation (0.993), indicating strong
+fidelity and edge retention. RTV obtains the highest synthetic
+SSIM (0.846) and reference texture removal (0.541), although
+its strong preset substantially reduces structure preservation.
+RC provides an intermediate balance between texture removal
+and structure preservation, but its non-local neighborhood
+search increases the mean runtime to 2.81 s, compared with
+1.58 s for RGF and 1.27 s for RTV.
 
 \section{Discussion and Limitations}
 RGF is effective and comparatively fast at the tuned strong setting, but its behavior depends on matching the spatial scale to the texture. Very large scales may erase legitimate small objects. RTV produces clean results but is image-dependent: a lambda that suits one photograph can over-smooth another, and global optimization becomes costly at high resolution. RC handles repeated textures well, but its patch covariance descriptor and non-local search are sensitive to patch size and neighborhood radius, and the search cost scales poorly. Consequently, the interface exposes presets as sensible starting points rather than universal settings.
 
 \section{Conclusion}
-We built a complete texture-smoothing application with three classical algorithms, tunable controls, automatic comparison, and reproducible quantitative evaluation. The results show that RGF is the strongest all-around choice for the tested data, RTV offers the most aggressive removal, and RC provides a complementary structure-preserving alternative at higher computational cost.
+In this project, a complete texture-smoothing application is developed, with three classical algorithms, tunable controls, automatic comparison, and reproducible quantitative evaluation. The results show that RGF is the strongest all-around choice for the tested data, RTV offers the most aggressive removal, and RC provides a complementary structure-preserving alternative at higher computational cost.
 
 \footnotesize
 \begin{thebibliography}{9}

@@ -1,0 +1,26 @@
+ROAS 5800 - Physical-based Vision for Robot and Autonomous Driving
+(Assignment 1)
+Due Time: 23:59, 31 Oct. 2026
+Late penalty: 5% of full mark per day
+I. Introduction
+In Assignment 1, you are required to design a user interface (UI) to include 2-3 algorithms
+in low-level vision research directions (such as denoising, image smoothing, texture
+smoothing, shadow detection and removal, dehazing, deraining, and so on). Regarding
+algorithms, you can choose traditional methods or deep learning methods. If you use
+deep learning methods, you can use "Gradio" (a Python package) to develop a website
+quickly to include several deep learning models. Regarding “Gradio”, please refer to
+https://www.gradio.app/docs.
+2. Submission
+Please prepare three files:
+1. Code: Include 2-3 algorithm codes and a UI code,
+2. Report: A PDF document with no longer than 2 pages.
+3. Slides: A PowerPoint presentation, including the problem background, motivations,
+details of 2-3 algorithms, comparison results, and drawbacks of these 2-3 algorithms.
+Please name your submission files using the format 'studentID-yourName-HW1.zip' (e.g.,
+10001234-Haoyu-CHEN-HW1.zip), and email all submission files to RAs (Sixiang CHEN
+(schen691@connect.hkust-gz.edu.cn) or Wenxue LI (wli318@connect.hkust-gz.edu.cn)).
+
+If you have any questions, feel free to email RAs (Sixiang CHEN or Wenxue LI) and me (Lei
+ZHU; leizhu@hkust-gz.edu.cn).
+
+
